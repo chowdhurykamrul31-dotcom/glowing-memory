@@ -1,0 +1,610 @@
+import base64
+
+with open('input_file_0.png', 'rb') as f:
+    img_data = base64.b64encode(f.read()).decode('utf-8')
+
+html_content = f"""<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KC Store - Welcome to KC Store</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {{
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }}
+
+        :root {{
+            --primary-green: #15803d;
+            --light-green-bg: #f0fdf4;
+            --card-bg: #ffffff;
+            --accent-green: #22c55e;
+            --text-dark: #1e293b;
+            --text-muted: #64748b;
+            --border-color: #dcfce7;
+        }}
+
+        body {{
+            background-color: var(--light-green-bg);
+            color: var(--text-dark);
+            line-height: 1.6;
+        }}
+
+        /* Header / Navbar */
+        header {{
+            background: #ffffff;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }}
+
+        .navbar {{
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }}
+
+        .logo-container {{
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+        }}
+
+        .logo-icon {{
+            background: linear-gradient(135deg, #16a34a, #15803d);
+            color: white;
+            font-weight: 800;
+            font-size: 1.5rem;
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 10px rgba(22, 163, 74, 0.3);
+        }}
+
+        .logo-text {{
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary-green);
+            letter-spacing: -0.5px;
+        }}
+
+        .nav-links {{
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+            align-items: center;
+        }}
+
+        .nav-links a {{
+            text-decoration: none;
+            color: var(--text-dark);
+            font-weight: 500;
+            transition: color 0.3s;
+        }}
+
+        .nav-links a:hover {{
+            color: var(--primary-green);
+        }}
+
+        .cart-btn {{
+            background: var(--light-green-bg);
+            border: 2px solid var(--border-color);
+            padding: 8px 18px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-weight: 600;
+            color: var(--primary-green);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.3s;
+        }}
+
+        .cart-btn:hover {{
+            background: var(--primary-green);
+            color: white;
+        }}
+
+        /* Hero Banner */
+        .hero {{
+            background: linear-gradient(135deg, #dcfce7 0%, #f0fdf4 100%);
+            padding: 4rem 2rem;
+            text-align: center;
+            border-bottom: 1px solid var(--border-color);
+        }}
+
+        .hero h1 {{
+            font-size: 2.8rem;
+            color: var(--primary-green);
+            margin-bottom: 10px;
+            font-weight: 700;
+        }}
+
+        .hero p {{
+            font-size: 1.2rem;
+            color: var(--text-muted);
+            max-width: 600px;
+            margin: 0 auto 1.5rem;
+        }}
+
+        .badge {{
+            display: inline-block;
+            background: #bbf7d0;
+            color: #166534;
+            padding: 6px 16px;
+            border-radius: 50px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }}
+
+        /* Main Section */
+        .container {{
+            max-width: 1200px;
+            margin: 3rem auto;
+            padding: 0 2rem;
+        }}
+
+        .section-title {{
+            text-align: center;
+            font-size: 2rem;
+            color: var(--text-dark);
+            margin-bottom: 2.5rem;
+            position: relative;
+        }}
+
+        .section-title::after {{
+            content: '';
+            width: 60px;
+            height: 4px;
+            background: var(--primary-green);
+            display: block;
+            margin: 8px auto 0;
+            border-radius: 2px;
+        }}
+
+        /* Product Showcase Layout */
+        .product-grid {{
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2.5rem;
+            align-items: center;
+        }}
+
+        .product-card {{
+            background: var(--card-bg);
+            border-radius: 20px;
+            padding: 2rem;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.06);
+            border: 1px solid var(--border-color);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }}
+
+        .product-card:hover {{
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px rgba(22, 163, 74, 0.12);
+        }}
+
+        .product-image-container {{
+            background: #f8fafc;
+            border-radius: 16px;
+            padding: 1.5rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }}
+
+        .product-image-container img {{
+            max-width: 100%;
+            height: auto;
+            border-radius: 12px;
+            transition: transform 0.4s ease;
+        }}
+
+        .product-card:hover .product-image-container img {{
+            transform: scale(1.05);
+        }}
+
+        .product-details {{
+            margin-top: 1.5rem;
+        }}
+
+        .product-category {{
+            font-size: 0.85rem;
+            color: var(--primary-green);
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }}
+
+        .product-title {{
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin: 6px 0 10px;
+            color: var(--text-dark);
+        }}
+
+        .rating {{
+            color: #f59e0b;
+            font-size: 0.95rem;
+            margin-bottom: 12px;
+        }}
+
+        .price-tag {{
+            display: flex;
+            align-items: baseline;
+            gap: 12px;
+            margin-bottom: 1.5rem;
+        }}
+
+        .current-price {{
+            font-size: 2rem;
+            font-weight: 800;
+            color: var(--primary-green);
+        }}
+
+        .original-price {{
+            font-size: 1.2rem;
+            color: var(--text-muted);
+            text-decoration: line-through;
+        }}
+
+        .size-selector {{
+            margin-bottom: 1.5rem;
+        }}
+
+        .size-selector label {{
+            display: block;
+            font-weight: 600;
+            font-size: 0.9rem;
+            margin-bottom: 8px;
+        }}
+
+        .size-options {{
+            display: flex;
+            gap: 10px;
+        }}
+
+        .size-btn {{
+            width: 42px;
+            height: 42px;
+            border: 2px solid #e2e8f0;
+            background: white;
+            border-radius: 10px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+        }}
+
+        .size-btn.active, .size-btn:hover {{
+            border-color: var(--primary-green);
+            background: var(--light-green-bg);
+            color: var(--primary-green);
+        }}
+
+        .btn-group {{
+            display: flex;
+            gap: 12px;
+        }}
+
+        .btn-primary {{
+            flex: 2;
+            background: linear-gradient(135deg, #16a34a, #15803d);
+            color: white;
+            border: none;
+            padding: 14px;
+            border-radius: 12px;
+            font-weight: 600;
+            font-size: 1rem;
+            cursor: pointer;
+            box-shadow: 0 4px 12px rgba(22, 163, 74, 0.3);
+            transition: all 0.3s;
+        }}
+
+        .btn-primary:hover {{
+            background: linear-gradient(135deg, #15803d, #166534);
+            transform: translateY(-2px);
+        }}
+
+        .btn-outline {{
+            flex: 1;
+            background: transparent;
+            color: var(--primary-green);
+            border: 2px solid var(--primary-green);
+            padding: 14px;
+            border-radius: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }}
+
+        .btn-outline:hover {{
+            background: var(--light-green-bg);
+        }}
+
+        /* Features List */
+        .features-grid {{
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 1.5rem;
+            margin-top: 4rem;
+        }}
+
+        .feature-card {{
+            background: white;
+            padding: 1.5rem;
+            border-radius: 16px;
+            text-align: center;
+            border: 1px solid var(--border-color);
+        }}
+
+        .feature-icon {{
+            font-size: 2rem;
+            margin-bottom: 10px;
+        }}
+
+        .feature-card h4 {{
+            font-size: 1.1rem;
+            color: var(--text-dark);
+            margin-bottom: 5px;
+        }}
+
+        .feature-card p {{
+            font-size: 0.88rem;
+            color: var(--text-muted);
+        }}
+
+        /* Order Modal */
+        .modal {{
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }}
+
+        .modal-content {{
+            background: white;
+            padding: 2.5rem;
+            border-radius: 20px;
+            max-width: 480px;
+            width: 90%;
+            position: relative;
+        }}
+
+        .close-modal {{
+            position: absolute;
+            top: 15px;
+            right: 20px;
+            font-size: 1.8rem;
+            cursor: pointer;
+            color: var(--text-muted);
+        }}
+
+        .form-group {{
+            margin-bottom: 1.2rem;
+        }}
+
+        .form-group label {{
+            display: block;
+            margin-bottom: 6px;
+            font-weight: 500;
+        }}
+
+        .form-group input, .form-group textarea {{
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #cbd5e1;
+            border-radius: 10px;
+            font-size: 0.95rem;
+            outline: none;
+        }}
+
+        .form-group input:focus, .form-group textarea:focus {{
+            border-color: var(--primary-green);
+            box-shadow: 0 0 0 3px rgba(34, 197, 94, 0.2);
+        }}
+
+        /* Footer */
+        footer {{
+            background: #1e293b;
+            color: white;
+            text-align: center;
+            padding: 2.5rem 1rem;
+            margin-top: 4rem;
+        }}
+
+        footer p {{
+            opacity: 0.8;
+            font-size: 0.9rem;
+        }}
+
+        @media (max-width: 768px) {{
+            .hero h1 {{ font-size: 2.1rem; }}
+            .navbar {{ flex-direction: column; gap: 1rem; }}
+            .nav-links {{ gap: 1rem; }}
+        }}
+    </style>
+</head>
+<body>
+
+    <!-- Header Navbar -->
+    <header>
+        <nav class="navbar">
+            <a href="#" class="logo-container">
+                <div class="logo-icon">KC</div>
+                <div class="logo-text">KC Store</div>
+            </a>
+            <ul class="nav-links">
+                <li><a href="#">Home</a></li>
+                <li><a href="#products">Products</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+            <button class="cart-btn" onclick="openModal()">
+                🛒 Cart (<span id="cart-count">0</span>)
+            </button>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <span class="badge">✨ New Collection Available</span>
+        <h1>Welcome to KC Store</h1>
+        <p>Explore premium quality fashion & footwear tailored for comfort and elegance.</p>
+    </section>
+
+    <!-- Main Content -->
+    <main class="container" id="products">
+        <h2 class="section-title">Featured Product</h2>
+
+        <div class="product-grid">
+            <!-- Product Image -->
+            <div class="product-image-container">
+                <img src="data:image/png;base64,{img_data}" alt="KC Special Green Sneakers">
+            </div>
+
+            <!-- Product Info -->
+            <div class="product-card">
+                <div class="product-details">
+                    <span class="product-category">Sneakers & Footwear</span>
+                    <h1 class="product-title">KC Special Green Edition Sneakers</h1>
+                    <div class="rating">
+                        ★★★★★ <span>(4.9 / 5.0 - 128 Reviews)</span>
+                    </div>
+
+                    <div class="price-tag">
+                        <span class="current-price">৳2,000</span>
+                        <span class="original-price">৳3,200</span>
+                    </div>
+
+                    <div class="size-selector">
+                        <label>Select Size (EU):</label>
+                        <div class="size-options">
+                            <button class="size-btn">40</button>
+                            <button class="size-btn active">41</button>
+                            <button class="size-btn">42</button>
+                            <button class="size-btn">43</button>
+                            <button class="size-btn">44</button>
+                        </div>
+                    </div>
+
+                    <div class="btn-group">
+                        <button class="btn-primary" onclick="openModal()">Buy Now</button>
+                        <button class="btn-outline" onclick="addToCart()">Add to Cart</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Features -->
+        <div class="features-grid">
+            <div class="feature-card">
+                <div class="feature-icon">🚚</div>
+                <h4>Fast Delivery</h4>
+                <p>Delivery all over Bangladesh within 2-3 days.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">💵</div>
+                <h4>Cash on Delivery</h4>
+                <p>Pay when you receive your order at your doorstep.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🛡️</div>
+                <h4>100% Original</h4>
+                <p>Guaranteed authentic quality & premium finish.</p>
+            </div>
+        </div>
+    </main>
+
+    <!-- Checkout Modal -->
+    <div class="modal" id="orderModal">
+        <div class="modal-content">
+            <span class="close-modal" onclick="closeModal()">&times;</span>
+            <h3 style="margin-bottom: 1rem; color: var(--primary-green);">Complete Your Order</h3>
+            <form id="checkoutForm" onsubmit="handleOrder(event)">
+                <div class="form-group">
+                    <label>Full Name</label>
+                    <input type="text" placeholder="আপনার নাম লিখুন" required>
+                </div>
+                <div class="form-group">
+                    <label>Phone Number</label>
+                    <input type="tel" placeholder="01XXXXXXXXX" required pattern="[0-9]{{11}}">
+                </div>
+                <div class="form-group">
+                    <label>Delivery Address</label>
+                    <textarea rows="3" placeholder="সম্পূর্ণ ঠিকানা লিখুন" required></textarea>
+                </div>
+                <div class="form-group">
+                    <label>Payment Method</label>
+                    <select style="width: 100%; padding: 12px; border-radius: 10px; border: 1px solid #cbd5e1;">
+                        <option>Cash on Delivery (ক্যাশ অন ডেলিভারি)</option>
+                        <option>bKash / Nagad (বিকাশ / নগদ)</option>
+                    </select>
+                </div>
+                <button type="submit" class="btn-primary" style="width: 100%; margin-top: 10px;">Confirm Order (৳2,000)</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2026 KC Store. All Rights Reserved. Designed with Light Green Theme.</p>
+    </footer>
+
+    <script>
+        let cartCount = 0;
+
+        function addToCart() {{
+            cartCount++;
+            document.getElementById('cart-count').innerText = cartCount;
+            alert('প্রোডাক্টটি কার্টে যুক্ত করা হয়েছে!');
+        }}
+
+        function openModal() {{
+            document.getElementById('orderModal').style.display = 'flex';
+        }}
+
+        function closeModal() {{
+            document.getElementById('orderModal').style.display = 'none';
+        }}
+
+        function handleOrder(e) {{
+            e.preventDefault();
+            alert('আপনার অর্ডারটি সফলভাবে গৃহীত হয়েছে! KC Store থেকে আপনাকে দ্রুত কল করা হবে।');
+            closeModal();
+        }}
+
+        // Select size buttons
+        document.querySelectorAll('.size-btn').forEach(btn => {{
+            btn.addEventListener('click', function() {{
+                document.querySelectorAll('.size-btn').forEach(b => b.classList.remove('active'));
+                this.classList.add('active');
+            }});
+        }});
+    </script>
+</body>
+</html>
+"""
+
+with open('index.html', 'w', encoding='utf-8') as f:
+    f.write(html_content)
+
+print("HTML file successfully created!")
